@@ -5,15 +5,15 @@ Authors: Kim Morrison
 -/
 module
 
-public import HexPolyMathlib.PolynomialEquivalence
-public import HexMatrixMathlib.Rational
+public import HexPolyTheory.PolynomialEquivalence
+public import HexMatrixTheory.Rational
 public import Mathlib.Tactic.Ring.Basic
 
 public section
 
 /-! Ascending rational coefficient literals and their checked identification. -/
 
-namespace HexPolyMathlib
+namespace HexPolyTheory
 
 /-- A polynomial represented by an ascending coefficient list. -/
 @[expose] noncomputable def polynomialOfList : List ℚ → Polynomial ℚ
@@ -113,4 +113,4 @@ theorem polynomialOfList_sub (xs ys : List ℚ) :
       polynomialOfList xs - polynomialOfList ys := by
   rw [polynomialOfList_add, polynomialOfList_neg, sub_eq_add_neg]
 
-end HexPolyMathlib
+end HexPolyTheory

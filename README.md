@@ -1,4 +1,4 @@
-# hex-poly-mathlib
+# hex-poly-theory
 
 Part of [`hex`](https://github.com/kim-em/hex-dev), a computer algebra
 library for Lean 4. The aim is fast executable code, fully verified, built
@@ -15,13 +15,13 @@ operations to Mathlib's polynomial semantics.
 
 ```toml
 [[require]]
-name = "hex-poly-mathlib"
-git = "https://github.com/leanprover/hex-poly-mathlib.git"
+name = "hex-poly-theory"
+git = "https://github.com/leanprover/hex-poly-theory.git"
 rev = "main"
 ```
 
 ```lean
-import HexPolyMathlib
+import HexPolyTheory
 ```
 
 # Functionality
@@ -29,7 +29,7 @@ import HexPolyMathlib
 The package exposes the dense-polynomial conversions, their inverse laws, and
 the ring and Euclidean-operation correspondence used by downstream proofs.
 
-`HexPolyMathlib.Interpret.interpret` also supports noncanonical executable
+`HexPolyTheory.Interpret.interpret` also supports noncanonical executable
 coefficients through an operation-preserving, zero-reflecting map into a
 field. It preserves degree, arithmetic, derivatives and Horner evaluation;
 both division outputs agree with Mathlib. The raw gcd is associated to
@@ -49,7 +49,7 @@ for integer and noncanonical source coefficients.
 
 Runtime-only clients should depend on `hex-poly`. This package is for theorem
 statements and interoperability involving Mathlib. See the
-[SPEC](SPEC/hex-poly-mathlib.md) for the conversion laws and theorem map.
+[SPEC](SPEC/hex-poly-theory.md) for the conversion laws and theorem map.
 
 # Contributing
 

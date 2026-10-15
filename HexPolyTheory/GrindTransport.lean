@@ -16,7 +16,7 @@ public section
 Mathlib ring and field structures for executable carriers.
 
 The computational libraries carry `Lean.Grind.CommRing` instances, while the
-Mathlib bridge theorems take Mathlib's `CommRing`. `commRingOfGrind` builds the
+Theory companion theorems take Mathlib's `CommRing`. `commRingOfGrind` builds the
 latter from the former, keeping every executable operation: addition,
 multiplication, negation, subtraction, the numeral and cast maps, scalar
 multiplications, and the executable power. `toGrind_commRingOfGrind` records
@@ -33,14 +33,14 @@ the original instance.
 Executable `Hex.DensePoly` (hence `Hex.ZPoly`), `Hex.ZMod64` and the executable
 finite-field polynomials have no global Mathlib `CommRing` instance and are all
 covered by this one transport; `denseCommRing` names the dense-polynomial case.
-The private structure in `HexResultantMathlib/Specialize.lean` uses `npowRec`
+The private structure in `HexResultantTheory/Specialize.lean` uses `npowRec`
 and is not a substitute: it replaces the executable power.
 `fieldOfGrind` extends this construction with the executable inverse,
 division and integer powers; `toGrind_fieldOfGrind` proves that the entire
 field reduct is preserved.
 -/
 
-namespace HexPolyMathlib
+namespace HexPolyTheory
 
 universe u
 
@@ -140,9 +140,9 @@ theorem toGrind_fieldOfGrind {R : Type u} [s : Lean.Grind.Field R] :
   congr 1
   exact toGrind_commRingOfGrind
 
-/-- info: 'HexPolyMathlib.toGrind_fieldOfGrind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'HexPolyTheory.toGrind_fieldOfGrind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms HexPolyMathlib.toGrind_fieldOfGrind
+#print axioms HexPolyTheory.toGrind_fieldOfGrind
 
 end FieldTransport
 
@@ -186,4 +186,4 @@ example : CommRing (Hex.DensePoly Int) := denseCommRing
 
 example : CommRing (Hex.DensePoly Rat) := denseCommRing
 
-end HexPolyMathlib
+end HexPolyTheory

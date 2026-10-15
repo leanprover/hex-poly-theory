@@ -6,17 +6,17 @@ Authors: Kim Morrison
 
 module
 
-public import HexPolyMathlib.PolynomialEquivalence
-public import HexPolyMathlib.Euclid
-public import HexPolyMathlib.Interpret
-public import HexPolyMathlib.Pseudo
-public import HexPolyMathlib.GrindTransport
-public import HexPolyMathlib.Literal
+public import HexPolyTheory.PolynomialEquivalence
+public import HexPolyTheory.Euclid
+public import HexPolyTheory.Interpret
+public import HexPolyTheory.Pseudo
+public import HexPolyTheory.GrindTransport
+public import HexPolyTheory.Literal
 
 public section
 
 /-!
-The `HexPolyMathlib` library identifies the executable `HexPoly` core with
+The `HexPolyTheory` library identifies the executable `HexPoly` core with
 Mathlib's `Polynomial` API.
 
 This library exposes the concrete conversion functions between

@@ -5,15 +5,15 @@ Authors: Kim Morrison
 -/
 module
 
-public import HexPolyMathlib.ScaledLiteral
-public meta import HexPolyMathlib.ScaledLiteral
-public meta import HexMatrixMathlib.Literal
+public import HexPolyTheory.ScaledLiteral
+public meta import HexPolyTheory.ScaledLiteral
+public meta import HexMatrixTheory.Literal
 
 public meta section
 
-namespace HexPolyMathlib.Literal
+namespace HexPolyTheory.Literal
 
-open Lean Meta HexMatrixMathlib.Literal
+open Lean Meta HexMatrixTheory.Literal
 
 /-- The evaluated coefficients and the proof identifying the user's expression. -/
 structure Recognized where
@@ -128,4 +128,4 @@ def recognize (p : Expr) : MetaM Recognized := do
     throwError "polynomial literal requires the rational coefficient codec"
   parse p
 
-end HexPolyMathlib.Literal
+end HexPolyTheory.Literal

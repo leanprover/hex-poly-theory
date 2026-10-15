@@ -5,7 +5,7 @@ Authors: Kim Morrison
 -/
 module
 
-public import HexPolyMathlib.Euclid
+public import HexPolyTheory.Euclid
 public import HexPoly.Interpret
 
 public section
@@ -17,7 +17,7 @@ The coefficient carrier has ordinary operations and a unique stored zero, but
 need not have ring laws. The operation-only transfer lemmas compose with the
 existing lawful-target correspondence; only the semantic target is a field.
 -/
-namespace HexPolyMathlib.Interpret
+namespace HexPolyTheory.Interpret
 
 open Hex DensePoly
 
@@ -232,8 +232,8 @@ theorem interpret_bezout (ha : ∀ a b, f (a + b) = f a + f b)
   rw [hl, hr, hg]
   exact toPolynomial_xgcd_bezout_raw _ _
 
-end HexPolyMathlib.Interpret
+end HexPolyTheory.Interpret
 
-/-- info: 'HexPolyMathlib.Interpret.interpret_divModMonic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'HexPolyTheory.Interpret.interpret_divModMonic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms HexPolyMathlib.Interpret.interpret_divModMonic
+#print axioms HexPolyTheory.Interpret.interpret_divModMonic

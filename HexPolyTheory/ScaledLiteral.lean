@@ -5,16 +5,16 @@ Authors: Kim Morrison
 -/
 module
 
-public import HexPolyMathlib.LiteralData
+public import HexPolyTheory.LiteralData
 public import Mathlib.Tactic.FieldSimp
 
 public section
 
 /-! Polynomial literal identities checked by integer coefficient arithmetic. -/
 
-namespace HexPolyMathlib
+namespace HexPolyTheory
 
-open Hex.Matrix.Lists HexMatrixMathlib Polynomial
+open Hex.Matrix.Lists HexMatrixTheory Polynomial
 
 /-- A polynomial with integer coefficients and one common denominator. -/
 @[expose] noncomputable def blockPolynomial (s : Scaled) : Polynomial ℚ :=
@@ -110,4 +110,4 @@ theorem polynomialOfList_eq_block (xs : List ℚ) (a : Scaled) (ha : 0 < a.denom
     (h : scaleRow a.denom xs a.nums = true) : polynomialOfList xs = blockPolynomial a :=
   congrArg polynomialOfList (scaleRow_sound a.denom xs a.nums ha h)
 
-end HexPolyMathlib
+end HexPolyTheory

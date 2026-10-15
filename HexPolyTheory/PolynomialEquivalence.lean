@@ -28,7 +28,7 @@ used by downstream proof-transfer libraries.
 
 open scoped BigOperators
 
-namespace HexPolyMathlib
+namespace HexPolyTheory
 
 universe u v
 
@@ -455,7 +455,7 @@ theorem toPolynomial_monomial [Semiring R] [DecidableEq R]
     simp [h, h']
     rfl
 
-/-- {name}`HexPolyMathlib.toPolynomial` commutes with polynomial addition. -/
+/-- {name}`HexPolyTheory.toPolynomial` commutes with polynomial addition. -/
 @[simp, grind =]
 theorem toPolynomial_add [Semiring R] [DecidableEq R] (p q : Hex.DensePoly R) :
     toPolynomial (p + q) = toPolynomial p + toPolynomial q := by
@@ -483,7 +483,7 @@ theorem toPolynomial_sub [Ring R] [DecidableEq R] (p q : Hex.DensePoly R) :
     show (0 : R) - (0 : R) = 0
     simp)
 
-/-- {name}`HexPolyMathlib.toPolynomial` commutes with polynomial
+/-- {name}`HexPolyTheory.toPolynomial` commutes with polynomial
 multiplication. -/
 @[simp, grind =]
 theorem toPolynomial_mul [Semiring R] [DecidableEq R] (p q : Hex.DensePoly R) :
@@ -505,7 +505,7 @@ theorem toPolynomial_mul [Semiring R] [DecidableEq R] (p q : Hex.DensePoly R) :
     omega
   simp [denseDiagonalMulCoeffTerm, hle]
 
-/-- {name}`HexPolyMathlib.toPolynomial` intertwines the executable derivative
+/-- {name}`HexPolyTheory.toPolynomial` intertwines the executable derivative
 with Mathlib's polynomial derivative. -/
 @[simp, grind =]
 theorem toPolynomial_derivative [CommSemiring R] [DecidableEq R] (p : Hex.DensePoly R) :
@@ -518,8 +518,8 @@ theorem toPolynomial_derivative [CommSemiring R] [DecidableEq R] (p : Hex.DenseP
   rw [Nat.cast_add, Nat.cast_one, mul_comm]
 
 /-- Converting a Mathlib polynomial into the executable representation and back
-recovers the original: {name}`HexPolyMathlib.toPolynomial` is a left inverse of
-{name}`HexPolyMathlib.ofPolynomial`. -/
+recovers the original: {name}`HexPolyTheory.toPolynomial` is a left inverse of
+{name}`HexPolyTheory.ofPolynomial`. -/
 @[simp, grind =]
 theorem toPolynomial_ofPolynomial [Semiring R] [DecidableEq R] (p : Polynomial R) :
     toPolynomial (ofPolynomial p) = p := by
@@ -527,8 +527,8 @@ theorem toPolynomial_ofPolynomial [Semiring R] [DecidableEq R] (p : Polynomial R
   simp [coeff_toPolynomial, coeff_ofPolynomial]
 
 /-- Converting an executable polynomial into a Mathlib polynomial and back
-recovers the original: {name}`HexPolyMathlib.ofPolynomial` is a left inverse of
-{name}`HexPolyMathlib.toPolynomial`. -/
+recovers the original: {name}`HexPolyTheory.ofPolynomial` is a left inverse of
+{name}`HexPolyTheory.toPolynomial`. -/
 @[simp, grind =]
 theorem ofPolynomial_toPolynomial [Semiring R] [DecidableEq R] (p : Hex.DensePoly R) :
     ofPolynomial (toPolynomial p) = p := by
@@ -585,7 +585,7 @@ theorem ofPolynomial_mul [Semiring R] [DecidableEq R] (p q : Polynomial R) :
     ofPolynomial (p * q) = ofPolynomial p * ofPolynomial q :=
   map_mul (equiv (R := R)).symm p q
 
-/-- {name}`HexPolyMathlib.toPolynomial` transports the executable degree to Mathlib's `natDegree`,
+/-- {name}`HexPolyTheory.toPolynomial` transports the executable degree to Mathlib's `natDegree`,
 with the zero polynomial mapping to `0`. -/
 @[simp, grind =]
 theorem natDegree_toPolynomial [Semiring R] [DecidableEq R] (p : Hex.DensePoly R) :
@@ -647,7 +647,7 @@ theorem ofPolynomial_dvd [Semiring R] [DecidableEq R] {p q : Polynomial R}
   refine ⟨ofPolynomial r, ?_⟩
   rw [← ofPolynomial_mul, hr]
 
-/-- {name}`HexPolyMathlib.toPolynomial` both preserves and reflects divisibility: executable
+/-- {name}`HexPolyTheory.toPolynomial` both preserves and reflects divisibility: executable
 polynomials divide one another exactly when their Mathlib images do. -/
 theorem toPolynomial_dvd_iff [Semiring R] [DecidableEq R]
     {p q : Hex.DensePoly R} :
@@ -737,4 +737,4 @@ theorem toPolynomial_compose [CommSemiring R] [DecidableEq R] (p q : Hex.DensePo
 
 end
 
-end HexPolyMathlib
+end HexPolyTheory

@@ -5,15 +5,15 @@ Authors: Kim Morrison
 -/
 module
 
-public import HexPolyMathlib.Pseudo
+public import HexPolyTheory.Pseudo
 public import HexPoly.PseudoTests
 
 public section
 
 /-! Ordinary proof probes for integer and noninjective pseudo-division correspondence. -/
-namespace HexPolyMathlib.PseudoTests
+namespace HexPolyTheory.PseudoTests
 
-open Hex DensePoly HexPolyMathlib.Interpret
+open Hex DensePoly HexPolyTheory.Interpret
 
 theorem cast_zero (z : Int) : (z : Rat) = 0 ↔ z = 0 := Int.cast_eq_zero
 
@@ -44,11 +44,11 @@ theorem noninjective_gcd (p q : Poly) :
     Associated (denoteRep (pseudoGcd p q)) (EuclideanDomain.gcd (denoteRep p) (denoteRep q)) :=
   interpret_pseudoGcd value value_eq_zero value_one value_add value_sub value_mul p q
 
-/-- info: 'HexPolyMathlib.PseudoTests.integer_division' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'HexPolyTheory.PseudoTests.integer_division' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms integer_division
-/-- info: 'HexPolyMathlib.PseudoTests.noninjective_gcd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'HexPolyTheory.PseudoTests.noninjective_gcd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms noninjective_gcd
 
-end HexPolyMathlib.PseudoTests
+end HexPolyTheory.PseudoTests

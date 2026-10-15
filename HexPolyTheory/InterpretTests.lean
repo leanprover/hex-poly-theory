@@ -5,7 +5,7 @@ Authors: Kim Morrison
 -/
 module
 
-public import HexPolyMathlib.Interpret
+public import HexPolyTheory.Interpret
 public import HexPoly.InterpretTests
 
 public section
@@ -13,10 +13,10 @@ public section
 /-! Companion proof probes for the zero-normalized, noncanonical coefficient fixture.
 Only the semantic target has a field instance. All proofs use the actual
 production correspondence, including the zero-divisor and raw-gcd conventions. -/
-namespace HexPolyMathlib.InterpretTests
+namespace HexPolyTheory.InterpretTests
 
 open Hex DensePoly HexPoly.InterpretTests
-open HexPolyMathlib.Interpret
+open HexPolyTheory.Interpret
 
 noncomputable abbrev denote := interpret value value_eq_zero
 
@@ -54,11 +54,11 @@ example (p : Poly) : denote (divMod p 0).1 = 0 ∧ denote (divMod p 0).2 = denot
   have h := division p 0
   simpa [denote, interpret_zero] using Prod.mk.inj h
 
-/-- info: 'HexPolyMathlib.InterpretTests.division' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'HexPolyTheory.InterpretTests.division' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms division
-/-- info: 'HexPolyMathlib.InterpretTests.bezout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'HexPolyTheory.InterpretTests.bezout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms bezout
 
-end HexPolyMathlib.InterpretTests
+end HexPolyTheory.InterpretTests

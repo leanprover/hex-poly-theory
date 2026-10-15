@@ -6,7 +6,7 @@ Authors: Kim Morrison
 module
 
 public import HexPoly.PseudoInterpret
-public import HexPolyMathlib.Interpret
+public import HexPolyTheory.Interpret
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Ring.Basic
@@ -16,7 +16,7 @@ public section
 /-! Interpretation of fraction-free division and gcd in a semantic field.
 The coefficient representation requires no field structure. In particular,
 integer coefficients embed in the field without a `Field Int` instance. -/
-namespace HexPolyMathlib.Interpret
+namespace HexPolyTheory.Interpret
 
 open Hex DensePoly
 
@@ -213,4 +213,4 @@ theorem positive_multiplier [Neg E] [LinearOrder K] [IsStrictOrderedRing K]
     have hle : 0 ≤ f (pseudoDiv p q).multiplier := not_lt.mp (fun hneg => h (htest.mpr hneg))
     exact lt_of_le_of_ne hle (Ne.symm (pseudo_multiplier_ne_zero f hz h1 ha hs hm p q hq))
 
-end HexPolyMathlib.Interpret
+end HexPolyTheory.Interpret

@@ -6,20 +6,20 @@ Authors: Kim Morrison
 
 module
 
-public import HexPolyMathlib.PolynomialEquivalence
+public import HexPolyTheory.PolynomialEquivalence
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
 public section
 
 /-!
-Euclidean-algorithm correspondence for `HexPolyMathlib`.
+Euclidean-algorithm correspondence for `HexPolyTheory`.
 
 This module transfers the executable `Hex.DensePoly` gcd and extended-gcd
-surface across the {name}`HexPolyMathlib.equiv` ring equivalence to Mathlib's
+surface across the {name}`HexPolyTheory.equiv` ring equivalence to Mathlib's
 `Polynomial` Euclidean-domain API.
 -/
 
-namespace HexPolyMathlib
+namespace HexPolyTheory
 
 universe u
 
@@ -387,4 +387,4 @@ theorem equiv_xgcd_bezout_associated [Field R] [DecidableEq R] [Hex.DensePoly.Gc
 
 end
 
-end HexPolyMathlib
+end HexPolyTheory
